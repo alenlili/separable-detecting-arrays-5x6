@@ -1,0 +1,52 @@
+data cross6 N 121 repeats 3
+mode x7q wall_ms 935.173 cpu_ms 468.75 calls 121 transforms 0 wins 83 0 0 0 lists 325 count 39248 nodes 1916394
+mode same wall_ms 497.008 cpu_ms 312.5 transforms 0 groups 1 calls 121 hits 27 no_pair 38 no_third 83 no_tail 0 possible 0 deferred 0 pool_queries 188 pool_hits 14 abort 0 stored_peak 16161 maxpool 980 built 16161 nodes 691649 stream 0 relaxed 0 products 1078289 pairs 335 supported 332 third 0 retained 0 shared_pass2 0 shared_pass3 0 shared_passLine 0
+mode x7q_orbit wall_ms 159.256 cpu_ms 78.125 calls 18 transforms 10 wins 14 0 0 0 lists 50 count 7414 nodes 322369
+mode orbit wall_ms 223.846 cpu_ms 98.9583 transforms 10 groups 1 calls 121 hits 105 no_pair 35 no_third 86 no_tail 0 possible 0 deferred 0 pool_queries 32 pool_hits 2 abort 0 stored_peak 3760 maxpool 980 built 3760 nodes 139308 stream 0 relaxed 0 products 499533 pairs 141 supported 138 third 0 retained 0 shared_pass2 0 shared_pass3 0 shared_passLine 0
+mode plan wall_ms 655.502 cpu_ms 322.917 classes 18 patterns 34 minimum 7 tested 7 retained 0 groups 1 calls 7 hits 0 no_pair 0 no_third 7 no_tail 0 possible 0 deferred 0 pool_queries 11 pool_hits 0 abort 0 stored_peak 1862 maxpool 397 built 1862 nodes 286181 stream 3 relaxed 1 products 70802 pairs 850 supported 835 third 0
+mode cheap wall_ms 252.524 cpu_ms 166.667 classes 18 patterns 34 minimum 7 tested 11 retained 0 groups 1 calls 11 hits 0 no_pair 1 no_third 10 no_tail 0 possible 0 deferred 0 pool_queries 21 pool_hits 0 abort 0 stored_peak 2380 maxpool 397 built 2380 nodes 121102 stream 1 relaxed 0 products 93371 pairs 151 supported 148 third 0
+data xcheck20 N 20 repeats 7
+mode x7q wall_ms 75.5697 cpu_ms 37.9464 calls 20 transforms 0 wins 4 0 0 0 lists 44 count 3389 nodes 218585
+mode same wall_ms 83.5901 cpu_ms 33.4821 transforms 0 groups 5 calls 20 hits 10 no_pair 16 no_third 4 no_tail 0 possible 0 deferred 0 pool_queries 20 pool_hits 1 abort 0 stored_peak 1250 maxpool 343 built 1568 nodes 85799 stream 0 relaxed 0 products 143484 pairs 49 supported 49 third 0 retained 0 shared_pass2 0 shared_pass3 0 shared_passLine 0
+mode x7q_orbit wall_ms 101.975 cpu_ms 66.9643 calls 16 transforms 9 wins 3 0 0 0 lists 35 count 2695 nodes 174573
+mode orbit wall_ms 108.996 cpu_ms 66.9643 transforms 9 groups 5 calls 20 hits 10 no_pair 16 no_third 4 no_tail 0 possible 0 deferred 0 pool_queries 20 pool_hits 0 abort 0 stored_peak 957 maxpool 305 built 1336 nodes 76245 stream 0 relaxed 0 products 69171 pairs 17 supported 17 third 0 retained 0 shared_pass2 0 shared_pass3 0 shared_passLine 0
+mode plan wall_ms 132.199 cpu_ms 91.5179 classes 16 patterns 33 minimum 5 tested 5 retained 0 groups 5 calls 5 hits 0 no_pair 4 no_third 1 no_tail 0 possible 0 deferred 0 pool_queries 9 pool_hits 0 abort 0 stored_peak 315 maxpool 315 built 554 nodes 50962 stream 1 relaxed 0 products 3372 pairs 27 supported 26 third 0
+mode cheap wall_ms 50.4683 cpu_ms 46.875 classes 16 patterns 33 minimum 5 tested 6 retained 0 groups 5 calls 6 hits 0 no_pair 4 no_third 2 no_tail 0 possible 0 deferred 0 pool_queries 12 pool_hits 0 abort 0 stored_peak 786 maxpool 315 built 1025 nodes 52041 stream 0 relaxed 0 products 76347 pairs 33 supported 33 third 0
+data cross5 N 1 repeats 50
+mode x7q wall_ms 0.12288 cpu_ms 0.3125 calls 1 transforms 0 wins 1 1 1 lists 4 count 34 nodes 481
+mode same wall_ms 0.17288 cpu_ms 0 transforms 0 groups 1 calls 1 hits 0 no_pair 0 no_third 0 no_tail 0 possible 1 deferred 0 pool_queries 2 pool_hits 0 abort 0 stored_peak 2 maxpool 1 built 2 nodes 41 stream 0 relaxed 0 products 1 pairs 1 supported 0 third 0 retained 1 shared_pass2 1 shared_pass3 1 shared_passLine 1
+mode x7q_orbit wall_ms 2.07092 cpu_ms 0.9375 calls 1 transforms 40 wins 1 1 1 lists 4 count 34 nodes 481
+mode orbit wall_ms 2.18802 cpu_ms 0.9375 transforms 40 groups 1 calls 1 hits 0 no_pair 0 no_third 0 no_tail 0 possible 1 deferred 0 pool_queries 2 pool_hits 0 abort 0 stored_peak 2 maxpool 1 built 2 nodes 41 stream 0 relaxed 0 products 1 pairs 1 supported 0 third 0 retained 1 shared_pass2 1 shared_pass3 1 shared_passLine 1
+mode plan wall_ms 3.34176 cpu_ms 1.5625 classes 1 patterns 1 minimum 1 tested 1 retained 1 groups 1 calls 1 hits 0 no_pair 0 no_third 0 no_tail 0 possible 1 deferred 0 pool_queries 2 pool_hits 0 abort 0 stored_peak 2 maxpool 1 built 2 nodes 41 stream 0 relaxed 0 products 1 pairs 1 supported 0 third 0
+mode cheap wall_ms 3.71786 cpu_ms 2.1875 classes 1 patterns 1 minimum 1 tested 1 retained 1 groups 1 calls 1 hits 0 no_pair 0 no_third 0 no_tail 0 possible 1 deferred 0 pool_queries 2 pool_hits 0 abort 0 stored_peak 2 maxpool 1 built 2 nodes 41 stream 0 relaxed 0 products 1 pairs 1 supported 0 third 0
+CLI bounds, five three-face rows, two-face row, invalid crossings verified
+six-symbol positive line, group reset, orbit probes, projection plans, four deferrals verified
+order-five retained, x7q returned 500 rows, every projection verified
+matching matrices 327680 verified
+group 1 type 7 aut 240 squares 360 X 11 Y 11 pivot 1 scans 22 matches 11
+learn 1 no_third remaining 101 packed 10 early 4 after 12 scans 22 skip 0
+learn 2 no_third remaining 81 packed 10 early 6 after 28 scans 22 skip 0
+learn 3 no_third remaining 61 packed 10 early 8 after 44 scans 22 skip 0
+learn 4 no_third remaining 41 packed 15 early 11 after 60 scans 22 skip 0
+learn 5 no_third remaining 21 packed 15 early 13 after 76 scans 22 skip 0
+learn 6 no_tail remaining 1 packed 15 early 17 after 88 scans 22 skip 0
+learn 7 no_tail remaining 0 packed 15 early 18 after 88 scans 22 skip 0
+all five pivots excluded groups 1 calls 7 hits 0 no_pair 0 no_third 5 no_tail 2 possible 0 deferred 0 pool_queries 7 pool_hits 0 abort 0 stored_peak 910 maxpool 397 built 910 nodes 1291487 stream 7 relaxed 7 products 0 pairs 6744 supported 6633 third 4
+verified groups 1
+matching matrices 327680 verified
+group 1 type 0 aut 432 squares 1512 X 2 Y 2 pivot 4 scans 5 matches 2
+learn 1 no_third remaining 0 packed 2 early 0 after 4 scans 5 skip 0
+all five pivots excluded groups 1 calls 1 hits 0 no_pair 0 no_third 1 no_tail 0 possible 0 deferred 0 pool_queries 1 pool_hits 0 abort 0 stored_peak 14 maxpool 14 built 14 nodes 12648 stream 1 relaxed 1 products 0 pairs 42 supported 42 third 0
+group 2 type 0 aut 432 squares 1620 X 2 Y 2 pivot 3 scans 4 matches 2
+learn 1 no_third remaining 0 packed 1 early 2 after 0 scans 2 skip 2
+all five pivots excluded groups 1 calls 1 hits 0 no_pair 0 no_third 1 no_tail 0 possible 0 deferred 0 pool_queries 1 pool_hits 0 abort 0 stored_peak 315 maxpool 315 built 315 nodes 361614 stream 1 relaxed 1 products 0 pairs 1679 supported 1647 third 0
+group 3 type 0 aut 432 squares 1242 X 2 Y 2 pivot 3 scans 5 matches 2
+learn 1 no_third remaining 0 packed 2 early 2 after 0 scans 3 skip 2
+all five pivots excluded groups 1 calls 1 hits 0 no_pair 0 no_third 1 no_tail 0 possible 0 deferred 0 pool_queries 1 pool_hits 0 abort 0 stored_peak 23 maxpool 23 built 23 nodes 21587 stream 1 relaxed 1 products 0 pairs 73 supported 73 third 0
+group 4 type 0 aut 432 squares 1242 X 2 Y 2 pivot 3 scans 5 matches 2
+learn 1 no_third remaining 0 packed 1 early 0 after 4 scans 5 skip 0
+all five pivots excluded groups 1 calls 1 hits 0 no_pair 0 no_third 1 no_tail 0 possible 0 deferred 0 pool_queries 1 pool_hits 0 abort 0 stored_peak 23 maxpool 23 built 23 nodes 21587 stream 1 relaxed 1 products 0 pairs 73 supported 73 third 0
+group 5 type 0 aut 432 squares 1242 X 2 Y 2 pivot 3 scans 5 matches 2
+learn 1 no_third remaining 0 packed 2 early 2 after 0 scans 3 skip 2
+all five pivots excluded groups 1 calls 1 hits 0 no_pair 0 no_third 1 no_tail 0 possible 0 deferred 0 pool_queries 1 pool_hits 0 abort 0 stored_peak 23 maxpool 23 built 23 nodes 22029 stream 1 relaxed 1 products 0 pairs 84 supported 84 third 0
+verified groups 5
