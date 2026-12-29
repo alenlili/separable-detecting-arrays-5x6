@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.exe
+*.o
+/tools/scratch/
+/tools/blocks/
+/tools/census/
+/tools/slices/
+/delivery/cyclic/runs/
+/slices/tools/scratch/
+/corners/tools/tmp/
+*.cnf
+*.log
+*.out
+.DS_Store
+/research/

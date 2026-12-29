@@ -1,0 +1,6 @@
+# The manifest is byte-exact, including archived files with mixed line endings.
+* -text
+*.zip binary
+*.xz binary
+*.gz binary
+*.bin binary

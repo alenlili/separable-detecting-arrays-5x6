@@ -1,0 +1,85 @@
+# Reproduction guide
+
+[Overview](README.md) · [Proofs](RESULTS.md) · [Classification index](INDEX.md) · [Data formats](REUSE.md)
+
+## Environment
+
+Use a fresh extraction and run commands from the repository root unless a note explicitly changes directory. The reference environment used Python 3.12.5, MinGW.org GCC 6.3.0 with GNU C++14, and PowerShell 7 on Windows. The main Python commands use only the standard library. The native stages call `g++` on the search path, or accept `--compiler PATH`. Retain Python and C++ assertions. Avoid `python -O` and `-DNDEBUG`. Several specialized programs require x86 AVX2 as marked in their notes. Build on the intended CPU when using `-march=native`.
+
+Each stage checks [SHA256SUMS](SHA256SUMS), which covers the distributed files apart from itself. Preserve line endings, especially the CRLF records used by some classifiers. The manifest identifies this snapshot. If you change tracked files for further work, use the underlying scripts directly or keep a pristine comparison copy.
+
+## Select a check
+
+```sh
+python -B reproduce.py hash
+python -B reproduce.py quick
+python -B reproduce.py prepare
+python -B reproduce.py layers
+python -B reproduce.py samples
+python -B reproduce.py cyclic
+```
+
+Every stage above is offline. The first three need only Python. Work files go under `tools/scratch`, except for the unpacked census in `tools/census`. A new directory is used for each compiled run. Allow several hundred MB of temporary disk space for multiple stages. Existing census data must match the expected bytes. A nonzero exit or interruption leaves a check incomplete.
+
+| Stage | Scope and expected evidence |
+|---|---|
+| `hash` | File-level consistency with the internal manifest. This is not an authenticity signature. |
+| `quick` | Regenerate 1,086 rows, compare exact bytes, check all multiplicities and support unions, generate the unrestricted CNF and validate clause shapes, variable ranges and positive occurrences. |
+| `prepare` | Check the archived 57,077,568 uncompressed bytes and each of 12 blocks. Write `c0.bin` through `c11.bin` and `combined.bin`. |
+| `layers` | Prepare the catalogue, then run [plex](delivery/plex.md), [four transversals](delivery/sixteen.md), [support](delivery/layer_support.md) and the [alternate traversal](delivery/check_layer_alternate.cpp). |
+| `samples` | Verify 7 and 5 local negative probes and their coverage, independently check crossing orbits, exercise the 7,942-equation export, regenerate three face fixtures, check the 24-point minimum and the 287 completions, validate the two surviving faces, and audit the pure-cycle ranks and low-weight exclusions. |
+| `cyclic` | Run [quick mode](delivery/cyclic/integrate.md) on the window representation. Includes order-five controls, authentication and conversion of 14 catalogues, four selected re-labelling tests and samples of regular actions. |
+
+### Witness and unrestricted model
+
+```sh
+python -B delivery/generate_1086.py tools/scratch/upper.csv
+python -B delivery/verify.py tools/scratch/upper.csv --rows 1086
+python -B delivery/check_overlap.py
+python -B delivery/exact.py tools/scratch/decision.cnf
+```
+
+Create `tools/scratch` first with `quick` or `prepare`. The CSV SHA-256 is `c72bd794331a9bb137b659d543f76a9c1e46385e19148cd4dcb7b13d242920e4`. The direct verifier checks 2,160 three-column targets and 6,480 four-column words. There are 1,050 missing four-words and 5,430 singletons. It reports worst-case residual counts `{2: 2100, 3: 60}`. The overlap checker ends with `upper 984`.
+
+The CNF has 14,256 variables. Its 211,680 clauses consist of 200,880 negative binary clauses, 4,320 positive clauses of length six and 6,480 positive clauses of length seven. Each variable occurs in five positive clauses. No SAT solver is needed to write or validate the encoding. No general unsatisfiability certificate is supplied.
+
+### What the layer checks establish
+
+| Step | Expected result |
+|---|---|
+| Local tables | 240,096 normalized, 4,260 representatives, minimum intersections 6 and 2 |
+| Four-transversal branch | 5,349 selections, two whole layers each, `single 0 both 0` |
+| Three-transversal branch | 1,056,992 axes, 594,851 triples, 5,353,659 designations, 596 eligible three-subsets, zero balanced |
+| Alternate traversal | Same eligibility histogram and zero balanced. Reuses the uncached generator in [check_sixteen.cpp](delivery/check_sixteen.cpp). |
+
+The local catalogue and the external catalogue use different representatives and orders. For example, the four-line traversal on the local concatenation records `343389 9274248 6729445 289080 5349` at successive stages. The historical run in [sixteen.md](delivery/sixteen.md) records `343389 9125472 6561448 281276 5349`. Partial choices depend on which symbols come first. The complete counts and balancing outcomes agree.
+
+### Regenerate the census or compare a separate ordering
+
+The [archived data](data/census6.xz) were generated by this project's classification, starting with permutations. [The proof of coverage](delivery/census6.md) describes the canonical tests, stabilizers and counts. To regenerate every block and compare its digest with [the manifest](data/census6.json), run the following longer stage. Its input consists of the program and expected metadata. It writes into a new work directory.
+
+```sh
+python -B reproduce.py rebuild
+```
+
+Catalogue hashes verify identity. Checking Latin projections and counting records alone cannot establish coverage by main classes. Regeneration and inspection of the canonical enumeration supply that step.
+
+To reproduce historical numbering for [15-pair](delivery/fifteen.md) and [18-pair](delivery/eighteen.md) counts, the [supplementary cut calculations](corners/delivery/cuts.md) or the separate census comparison, obtain [McKay and Wanless's order-six data](https://users.cecs.anu.edu.au/~bdm/data/mc666.txt.gz) separately. Supply its local path. This optional command performs no download.
+
+```sh
+python -B reproduce.py external mc666.txt.gz
+```
+
+It checks the compressed SHA-256 beginning `f3838d57`, removes the last two metadata fields on each line and checks the complete derived digest `fc477ab36072dbd559173a3bf31350360a6cd4088ccc80e6ce31f178bc52e5f8`. The files are installed in `tools/slices` and `tools/blocks` using the paths in [the comparison recipe](delivery/census6.md). Use `prepare` to populate the other side of that comparison. Row IDs in the two orders are not interchangeable.
+
+### Other finite classifications
+
+* [Order five](delivery/five.md) gives the 15 cube classes and 86 complete-array classes. [Marked slices](delivery/five_slices.md) also use all twelve order-six blocks.
+* [The 14 cyclic input records in the manifest](delivery/cyclic/inputs.tsv) identify the relative path, count, SHA-256, format, proof and generators for each file in [the snapshot](delivery/cyclic/upstream.zip). The paths inside that ZIP are historical input names. Leave it compressed. The source files and proofs named in the manifest are under `delivery`. To redo the window, catalogue and regular-action stages use `python -B delivery/cyclic/replay.py full tools/scratch`. Regenerating the 14 upstream lists is a separate task.
+* [The three-plane reduction](delivery/solve/quadratic.md) uses the two faces numbered 2 and 274, counted from zero. The stage `samples` checks the saved 35 witnesses and reruns the six-colour extension on the specified branch. Its `three.map.json` and `three.sparse.json` describe an affine substitution and the 7,942-equation model. The shorter 2,972- and 2,567-equation systems are proved on paper.
+* [Slice methods](slices/delivery/README.md) run from `slices`. [Nine-cell completion](corners/delivery/corner.md) runs from `corners`. The compact [two-face check](delivery/gate/gate.md) and [seven-component theorem](delivery/exchange7.md) have their own entry points at the repository root.
+* The [four-point counts](delivery/moments.md) and [local refinement](delivery/moments_local.md) are feasibility certificates for relaxations. They do not encode an equality array.
+
+## Coverage of this archive check
+
+The packaging checks exercised `quick`, `prepare` through `layers`, `samples`, `cyclic` and the optional conversion using the recorded external input. They also exercised the overlap certificate, the binary and scalar model exporters, the splitting controls, the nine-cell examples and sample reconstruction. A shortened CSV, a wrong expected size, an invalid SAT assignment and an invalid fixed-hole assignment were rejected. The full census regeneration, complete replay of all auxiliary classifications and all-symmetry searches were outside this check. The historical counts in individual notes retain their original scope.
