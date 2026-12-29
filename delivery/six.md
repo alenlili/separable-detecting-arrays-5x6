@@ -13,7 +13,7 @@ $$
    \left\langle (q_a^{-1}q_b,p_a^{-1}p_b):a,b\right\rangle
    =\begin{cases}
     A_6\times A_7 &\text{若所有 }q_a\text{ 同奇偶性},\\
-    \{(g,h)\in S_6\times S_7:\operatorname{sgn}g=\operatorname{sgn}h\}
+    \{(g,h)\in S_6\times S_7:\mathrm{sgn}\,g=\mathrm{sgn}\,h\}
                   &\text{否则}.
    \end{cases}
 $$

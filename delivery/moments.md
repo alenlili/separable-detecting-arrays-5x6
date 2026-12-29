@@ -69,7 +69,7 @@ $$
 | 类别 | 组成 |
 |---|---|
 | 0 | 两个标量方向 $`J,\ 6I-J`$ |
-| 1 | 三个向量空间 $`u{\bf1}^{\mathsf T},\ {\bf1}u^{\mathsf T},\ 6\operatorname{diag}(u)-u{\bf1}^{\mathsf T}-{\bf1}u^{\mathsf T}`$，各自的 $`u`$ 分量和为零 |
+| 1 | 三个向量空间 $`u{\bf1}^{\mathsf T},\ {\bf1}u^{\mathsf T},\ 6\mathrm{diag}(u)-u{\bf1}^{\mathsf T}-{\bf1}u^{\mathsf T}`$，各自的 $`u`$ 分量和为零 |
 | 2 | 对称、对角线为零、行和为零的矩阵 |
 | 3 | 反对称、行和为零的矩阵 |
 

@@ -96,7 +96,7 @@ $$
 
 **等价条件。** 存在交替双线性型 $`B`$ 和任意二元函数 $`f`$ 满足
 $$
-  \operatorname{rank}B\le4,\qquad
+  \mathrm{rank}\,B\le4,\qquad
   B(a_p,a_q)=1+f_p+f_q\quad(p\ne q\text{ 同线}).                      \tag{1}
 $$
 无需对 $`f`$ 预设每条线的重量。
